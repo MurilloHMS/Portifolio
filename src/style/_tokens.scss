@@ -1,0 +1,22 @@
+/* Layout: navy stage, one bright blue accent; sections in a 1120px column; motion on entrance, scroll and touch. */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:root {
+  color-scheme: dark;
+  --navy-950: #040b1a;
+  --navy-900: #071327;
+  --navy-800: #0b1d3a;
+  --navy-700: #12305e;
+  --line: rgba(126, 167, 255, .16);
+  --line-strong: rgba(126, 167, 255, .38);
+  --accent: #2f6bff;
+  --accent-strong: #2158e8;
+  --accent-soft: #8fb8ff;
+  --text: #eef3ff;
+  --muted: #a6b7d6;
+  --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --radius: 18px;
+}

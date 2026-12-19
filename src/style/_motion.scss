@@ -1,0 +1,36 @@
+/* ---------- reveal on scroll ---------- */
+[data-reveal] {
+  --rd: calc(var(--i, 0) * 70ms);
+  transition:
+    opacity .6s ease var(--rd),
+    translate .75s var(--ease) var(--rd),
+    scale .75s var(--ease) var(--rd),
+    transform var(--tf, .3s) var(--ease),
+    border-color .3s, background-color .3s, box-shadow .3s;
+}
+[data-reveal]:not(.is-in) { opacity: 0; translate: 0 26px; }
+[data-reveal='pop']:not(.is-in) { translate: 0 10px; scale: .86; }
+[data-reveal='left']:not(.is-in) { translate: 34px 0; }
+/* ---------- keyframes ---------- */
+@keyframes line-up { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes photo-in { from { opacity: 0; transform: translateY(30px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes chip-in { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes turn { to { --ang: 360deg; } }
+@keyframes sheen { to { background-position: -200% 0; } }
+@keyframes ripple { to { transform: scale(26); opacity: 0; } }
+@keyframes ping { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+/* ---------- less motion: things only fade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  [data-reveal]:not(.is-in) { translate: none; scale: none; }
+  .hero.play :is(h1, .subtitle, .impact-stats, .cta-buttons, .hero-image) { animation: fade .5s ease both !important; }
+  .project-card, .browser-frame { transform: none; }
+  .content-card:hover, .gallery-item:hover, .next-project:hover { transform: none; }
+  .btn:hover, .stat:hover, .tech-item:hover, .timeline-content:hover, .social-link:hover { transform: none; }
+  .tech-item:hover img, .project-card:hover .project-image { transform: none; }
+  .section-title::after, .timeline::after { transition: none; transform: none !important; }
+}

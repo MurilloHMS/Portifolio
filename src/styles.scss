@@ -1,29 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap');
 
-html {
-    scroll-behavior: smooth;
-}
-html, body{
-    height: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    font-family: 'Montserrat';
-    background: #252525;
-    
-}
-
-app-root{
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-}
-
-.content{
-    flex: 1;
-}
-
-app-footer{
-    padding: 10px 20px;
-    text-align: center;
-}
+// The whole look lives here, so every screen shares one set of colors and motion.
+@import 'style/tokens';
+@import 'style/base';
+@import 'style/header';
+@import 'style/home';
+@import 'style/project';
+@import 'style/responsive';
+@import 'style/motion';

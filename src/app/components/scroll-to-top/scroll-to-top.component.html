@@ -1,3 +1,1 @@
-<div class="scroll-to-top" [ngClass]="{'show': windowScrolled}" (click)="scrollToTop()">
-    <i class="fas fa-chevron-up">↑</i>
-</div>
+<button class="scroll-to-top" type="button" aria-label="Voltar ao topo" [class.show]="windowScrolled" (click)="scrollToTop()">↑</button>
