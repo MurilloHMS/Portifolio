@@ -1,0 +1,33 @@
+/* ---------- header ---------- */
+app-header { display: block; position: sticky; top: 0; z-index: 50; }
+.navbar {
+  border-bottom: 1px solid transparent;
+  transition: background-color .35s, border-color .35s, backdrop-filter .35s;
+}
+.navbar.is-scrolled {
+  background: rgba(4, 11, 26, .78);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: var(--line);
+}
+.nav-container {
+  width: min(1120px, 100% - 40px); margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 18px; transition: padding .35s var(--ease);
+}
+.navbar.is-scrolled .nav-container { padding-block: 10px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; }
+.logo img { width: 34px; height: 34px; transition: rotate .6s var(--spring); }
+.logo:hover img { rotate: 360deg; }
+.nav-menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.nav-menu a {
+  position: relative; display: block; padding: 8px 12px;
+  font-size: 14px; font-weight: 600; color: var(--muted);
+  transition: color .25s;
+}
+.nav-menu a::after {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
+  border-radius: 2px; background: var(--accent-soft);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+.nav-menu a:hover, .nav-menu a.active { color: var(--text); }
+.nav-menu a:hover::after, .nav-menu a.active::after { transform: scaleX(1); }

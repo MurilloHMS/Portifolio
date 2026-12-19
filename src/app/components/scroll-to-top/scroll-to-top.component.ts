@@ -16,7 +16,7 @@ export class ScrollToTopComponent {
   @HostListener("window:scroll", [])
   onWindowScroll() {
     const scrollTop = this.document.documentElement.scrollTop || this.document.body.scrollTop;
-    this.windowScrolled = scrollTop > 100;
+    this.windowScrolled = scrollTop > 500;
   }
 
   scrollToTop() {

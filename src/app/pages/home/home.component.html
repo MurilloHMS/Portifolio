@@ -1,58 +1,54 @@
 <div class="portfolio-container">
   <!-- Hero Section -->
-  <section id="home" class="hero">
+  <section id="home" class="hero play" #hero>
     <div class="hero-content">
       <div class="hero-text">
         <h1>
-          Olá! Sou <span class="highlight">Murillo</span><br>
-          Desenvolvedor Back End
+          <span class="line"><span>Olá! Sou <span class="highlight">Murillo</span></span></span>
+          <span class="line"><span>Desenvolvedor Back End</span></span>
         </h1>
         <p class="subtitle">
           Especializado em criar soluções que geram resultados reais.
           Reduzi em 93% o tempo de processos críticos e lidero projetos
           que transformam eficiência em valor de negócio.
         </p>
-    <div class="impact-stats">
-      <div class="stat">
-        <span class="stat-number">93%</span>
-        <span class="stat-label">Redução em tempo de relatórios</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">5+</span>
-        <span class="stat-label">Anos de experiência</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">15+</span>
-        <span class="stat-label">Projetos entregues</span>
-      </div>
-    </div>
+        <div class="impact-stats">
+          <div class="stat" *ngFor="let stat of stats">
+            <span class="stat-number" [appCountUp]="stat.value" [countSuffix]="stat.suffix"></span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        </div>
 
-    <div class="cta-buttons">
-      <a href="https://wa.me/5511975797732" target="_blank" class="btn btn-primary">
-        Vamos conversar?
-      </a>
-      <a href="../../../assets/files/Curriculo Murillo Henrique Melo Santos .pdf"
-         download="Curriculo-MurilloHMS.pdf"
-         class="btn btn-secondary">
-        Download CV
-      </a>
-    </div>
-  </div>
+        <div class="cta-buttons">
+          <a href="https://wa.me/5511975797732" target="_blank" rel="noopener" class="btn btn-primary">
+            Vamos conversar? <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="assets/files/Curriculo Murillo Henrique Melo Santos .pdf"
+             download="Curriculo-MurilloHMS.pdf"
+             class="btn btn-secondary">
+            Download CV <span class="arrow down" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
 
-  <div class="hero-image">
-    <div class="avatar-wrapper">
-      <img src="../../../assets/images/professional picture.png" alt="Murillo" class="avatar">
+      <div class="hero-image">
+        <div class="avatar-wrapper" #photo>
+          <img src="assets/images/professional picture.png" alt="Murillo" class="avatar">
+          <div class="avatar-chip">
+            <img src="assets/images/Logo Proauto.png" alt="">
+            <div><strong>Programador Pleno</strong><span>Proauto Kimium</span></div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
   </section>
   <!-- Tech Stack -->
   <section class="tech-stack">
     <div class="container">
-      <h2 class="section-title">Stack Tecnológica</h2>
+      <h2 class="section-title" appReveal>Stack Tecnológica</h2>
       <div class="tech-grid">
-        <div class="tech-item" *ngFor="let tech of technologies">
-          <img [src]="tech.icon" [alt]="tech.name">
+        <div class="tech-item" *ngFor="let tech of technologies; let i = index" appReveal="pop" [revealIndex]="i">
+          <img [src]="tech.icon" alt="">
           <span class="tech-name">{{ tech.name }}</span>
         </div>
       </div>
@@ -61,38 +57,36 @@
   <!-- Projects Section -->
   <section id="projects" class="projects">
     <div class="container">
-      <h2 class="section-title">Projetos em Destaque</h2>
+      <h2 class="section-title" appReveal>Projetos em Destaque</h2>
       <div class="projects-grid">
-        <div class="project-card" *ngFor="let project of featuredProjects">
-          <img [src]="project.image" [alt]="project.title" class="project-image">
+        <article class="project-card" *ngFor="let project of featuredProjects; let i = index" appReveal [revealIndex]="i" appTilt>
+          <div class="project-shot">
+            <img [src]="project.image" [alt]="'Tela do ' + project.title" class="project-image">
+          </div>
           <div class="project-info">
             <h3>{{ project.title }}</h3>
             <p class="project-description">{{ project.description }}</p>
             <div class="project-tech">
-              <span class="tech-tag" *ngFor="let tech of project.technologies">
-                {{ tech }}
-              </span>
+              <span class="tech-tag" *ngFor="let tech of project.technologies">{{ tech }}</span>
             </div>
-            <a [href]="project.link"
-               [target]="project.external ? '_blank' : '_self'"
-               class="project-link">
-              Ver projeto →
+            <a [routerLink]="project.link" class="project-link">
+              Ver projeto <span class="arrow" aria-hidden="true">→</span>
             </a>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
   <!-- Experience Section -->
   <section id="experience" class="experience">
     <div class="container">
-      <h2 class="section-title">Trajetória Profissional</h2>
-      <div class="timeline">
-        <div class="timeline-item" *ngFor="let exp of experiences; let i = index">
+      <h2 class="section-title" appReveal>Trajetória Profissional</h2>
+      <div class="timeline" #timeline>
+        <div class="timeline-item" *ngFor="let exp of experiences" appReveal="left">
           <div class="timeline-content">
             <img [src]="exp.logo" [alt]="exp.company" class="company-logo">
-            <h3 class="job-title">{{ exp.position }}&nbsp;</h3>
-            <span class="job-period">{{ exp.period }} · {{ exp.company }} &nbsp;</span>
+            <h3 class="job-title">{{ exp.position }}</h3>
+            <span class="job-period">{{ exp.period }} · {{ exp.company }}</span>
             <ul class="job-description">
               <li *ngFor="let achievement of exp.achievements">{{ achievement }}</li>
             </ul>
@@ -103,26 +97,26 @@
   </section>
   <!-- Contact Section -->
   <section id="contact" class="contact">
-    <div class="container">
+    <div class="container" appReveal>
       <h2 class="section-title">Vamos construir algo incrível?</h2>
       <p class="contact-subtitle">
         Estou sempre aberto a novos desafios e oportunidades.
         Entre em contato e vamos conversar sobre seu próximo projeto!
       </p>
       <div class="cta-buttons">
-        <a href="https://wa.me/5511975797732" target="_blank" class="btn btn-primary">
-          Enviar mensagem
+        <a href="https://wa.me/5511975797732" target="_blank" rel="noopener" class="btn btn-primary">
+          Enviar mensagem <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a href="mailto:murillohms.dev@outlook.com.com" class="btn btn-secondary">
+        <a href="mailto:murillohms.dev@outlook.com" class="btn btn-secondary">
           Enviar e-mail
         </a>
       </div>
       <div class="social-links">
-        <a href="https://br.linkedin.com/in/murillohms" target="_blank" class="social-link">
-          <img src="../../../assets/images/linkedin.png" alt="LinkedIn">
+        <a href="https://br.linkedin.com/in/murillohms" target="_blank" rel="noopener" class="social-link">
+          <img src="assets/images/linkedin.png" alt="LinkedIn">
         </a>
-        <a href="https://github.com/MurilloHMS" target="_blank" class="social-link">
-          <img src="../../../assets/images/github-logo.png" alt="GitHub">
+        <a href="https://github.com/MurilloHMS" target="_blank" rel="noopener" class="social-link">
+          <img src="assets/images/github-logo.png" alt="GitHub">
         </a>
       </div>
     </div>

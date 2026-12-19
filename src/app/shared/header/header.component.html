@@ -1,14 +1,13 @@
-<nav class="navbar">
+<nav class="navbar" [class.is-scrolled]="scrolled">
     <div class="nav-container">
-      <div class="logo">
-        <img src="../../../assets/images/logo.png" alt="logo">
-        MurilloHMS
-      </div>
+      <a class="logo" routerLink="/" fragment="home">
+        <img src="assets/images/logo.png" alt="">
+        <span>MurilloHMS</span>
+      </a>
       <ul class="nav-menu">
-        <li><a href="#home">Início</a></li>
-        <li><a href="#projects">Projetos</a></li>
-        <li><a href="#experience">Experiência</a></li>
-        <li><a href="#contact">Contato</a></li>
+        <li *ngFor="let link of links">
+          <a routerLink="/" [fragment]="link.id" [class.active]="active === link.id">{{ link.label }}</a>
+        </li>
       </ul>
     </div>
 </nav>
